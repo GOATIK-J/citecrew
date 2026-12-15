@@ -1,0 +1,458 @@
+{
+  "question": "How does retrieval-augmented generation reduce hallucinations, and where does it still fail?",
+  "mode": "fake",
+  "status": "complete",
+  "partial": false,
+  "degraded": false,
+  "reason": null,
+  "plan": [
+    {
+      "id": "T1",
+      "question": "What is retrieval-augmented generation and how does it work?",
+      "why": "Defines the mechanism the brief explains."
+    },
+    {
+      "id": "T2",
+      "question": "How does retrieval reduce hallucinations in language models?",
+      "why": "Answers the first half of the question."
+    },
+    {
+      "id": "T3",
+      "question": "Where does retrieval-augmented generation still fail?",
+      "why": "Answers the second half of the question."
+    },
+    {
+      "id": "T4",
+      "question": "How are grounded answers evaluated and how does retrieval design affect quality?",
+      "why": "Explains how to judge and improve results."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T1",
+      "status": "done",
+      "notes": [
+        {
+          "claim": "Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time.",
+          "quote": "Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time.",
+          "url": "https://docs.example.org/rag/overview",
+          "title": "Retrieval-augmented generation: overview"
+        },
+        {
+          "claim": "The retrieved passages are placed in the prompt so the model can ground its answer in external text instead of relying only on what it memorised during training.",
+          "quote": "The retrieved passages are placed in the prompt so the model can ground its answer in external text instead of relying only on what it memorised during training.",
+          "url": "https://docs.example.org/rag/overview",
+          "title": "Retrieval-augmented generation: overview"
+        }
+      ],
+      "attempts": 1,
+      "error": null,
+      "notes_added": 2
+    },
+    {
+      "task_id": "T2",
+      "status": "done",
+      "notes": [
+        {
+          "claim": "Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time.",
+          "quote": "Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time.",
+          "url": "https://docs.example.org/rag/overview",
+          "title": "Retrieval-augmented generation: overview"
+        },
+        {
+          "claim": "Grounding answers in retrieved passages reduces hallucinations because the model can copy facts from the evidence rather than guess them.",
+          "quote": "Grounding answers in retrieved passages reduces hallucinations because the model can copy facts from the evidence rather than guess them.",
+          "url": "https://docs.example.org/rag/overview",
+          "title": "Retrieval-augmented generation: overview"
+        }
+      ],
+      "attempts": 1,
+      "error": null,
+      "notes_added": 1
+    },
+    {
+      "task_id": "T3",
+      "status": "done",
+      "notes": [
+        {
+          "claim": "Retrieval quality limits answer quality: if the retriever returns irrelevant passages, the model may still produce a confident but wrong answer.",
+          "quote": "Retrieval quality limits answer quality: if the retriever returns irrelevant passages, the model may still produce a confident but wrong answer.",
+          "url": "https://docs.example.org/rag/failure-modes",
+          "title": "Where RAG still fails"
+        },
+        {
+          "claim": "Models can ignore correct evidence and prefer their own memorised beliefs, a failure known as context neglect.",
+          "quote": "Models can ignore correct evidence and prefer their own memorised beliefs, a failure known as context neglect.",
+          "url": "https://docs.example.org/rag/failure-modes",
+          "title": "Where RAG still fails"
+        }
+      ],
+      "attempts": 1,
+      "error": null,
+      "notes_added": 2
+    },
+    {
+      "task_id": "T4",
+      "status": "done",
+      "notes": [
+        {
+          "claim": "Documents are split into chunks before indexing, and chunk size affects retrieval quality.",
+          "quote": "Documents are split into chunks before indexing, and chunk size affects retrieval quality.",
+          "url": "https://docs.example.org/rag/chunking",
+          "title": "Chunking and retrieval design"
+        },
+        {
+          "claim": "Hybrid retrieval combines keyword search with embedding similarity to catch both exact terms and related meaning.",
+          "quote": "Hybrid retrieval combines keyword search with embedding similarity to catch both exact terms and related meaning.",
+          "url": "https://docs.example.org/rag/chunking",
+          "title": "Chunking and retrieval design"
+        },
+        {
+          "claim": "Grounded generation is evaluated by checking whether each claim in an answer is supported by the retrieved evidence.",
+          "quote": "Grounded generation is evaluated by checking whether each claim in an answer is supported by the retrieved evidence.",
+          "url": "https://docs.example.org/rag/evaluation",
+          "title": "Evaluating grounded answers"
+        },
+        {
+          "claim": "Faithfulness metrics compare answer sentences with source passages, while retrieval metrics such as recall at k measure whether the right passage was found.",
+          "quote": "Faithfulness metrics compare answer sentences with source passages, while retrieval metrics such as recall at k measure whether the right passage was found.",
+          "url": "https://docs.example.org/rag/evaluation",
+          "title": "Evaluating grounded answers"
+        }
+      ],
+      "attempts": 1,
+      "error": null,
+      "notes_added": 4
+    }
+  ],
+  "report": "# Brief: How does retrieval-augmented generation reduce hallucinations, and where does it still fail?\n\n## Retrieval-augmented generation: overview\n- Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time. [S1]\n- The retrieved passages are placed in the prompt so the model can ground its answer in external text instead of relying only on what it memorised during training. [S1]\n- Grounding answers in retrieved passages reduces hallucinations because the model can copy facts from the evidence rather than guess them. [S1]\n\n## Where RAG still fails\n- Retrieval quality limits answer quality: if the retriever returns irrelevant passages, the model may still produce a confident but wrong answer. [S2]\n- Models can ignore correct evidence and prefer their own memorised beliefs, a failure known as context neglect. [S2]\n\n## Chunking and retrieval design\n- Documents are split into chunks before indexing, and chunk size affects retrieval quality. [S3]\n- Hybrid retrieval combines keyword search with embedding similarity to catch both exact terms and related meaning. [S3]\n\n## Evaluating grounded answers\n- Grounded generation is evaluated by checking whether each claim in an answer is supported by the retrieved evidence. [S4]\n- Faithfulness metrics compare answer sentences with source passages, while retrieval metrics such as recall at k measure whether the right passage was found. [S4]",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.example.org/rag/overview",
+      "title": "Retrieval-augmented generation: overview",
+      "quotes": [
+        "Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time.",
+        "The retrieved passages are placed in the prompt so the model can ground its answer in external text instead of relying only on what it memorised during training.",
+        "Grounding answers in retrieved passages reduces hallucinations because the model can copy facts from the evidence rather than guess them."
+      ]
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.example.org/rag/failure-modes",
+      "title": "Where RAG still fails",
+      "quotes": [
+        "Retrieval quality limits answer quality: if the retriever returns irrelevant passages, the model may still produce a confident but wrong answer.",
+        "Models can ignore correct evidence and prefer their own memorised beliefs, a failure known as context neglect."
+      ]
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.example.org/rag/chunking",
+      "title": "Chunking and retrieval design",
+      "quotes": [
+        "Documents are split into chunks before indexing, and chunk size affects retrieval quality.",
+        "Hybrid retrieval combines keyword search with embedding similarity to catch both exact terms and related meaning."
+      ]
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.example.org/rag/evaluation",
+      "title": "Evaluating grounded answers",
+      "quotes": [
+        "Grounded generation is evaluated by checking whether each claim in an answer is supported by the retrieved evidence.",
+        "Faithfulness metrics compare answer sentences with source passages, while retrieval metrics such as recall at k measure whether the right passage was found."
+      ]
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "sentences": [
+      {
+        "text": "Retrieval-augmented generation (RAG) combines a language model with a retriever that fetches relevant documents at query time. [S1]",
+        "ids": [
+          "S1"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "The retrieved passages are placed in the prompt so the model can ground its answer in external text instead of relying only on what it memorised during training. [S1]",
+        "ids": [
+          "S1"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Grounding answers in retrieved passages reduces hallucinations because the model can copy facts from the evidence rather than guess them. [S1]",
+        "ids": [
+          "S1"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Retrieval quality limits answer quality: if the retriever returns irrelevant passages, the model may still produce a confident but wrong answer. [S2]",
+        "ids": [
+          "S2"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Models can ignore correct evidence and prefer their own memorised beliefs, a failure known as context neglect. [S2]",
+        "ids": [
+          "S2"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Documents are split into chunks before indexing, and chunk size affects retrieval quality. [S3]",
+        "ids": [
+          "S3"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Hybrid retrieval combines keyword search with embedding similarity to catch both exact terms and related meaning. [S3]",
+        "ids": [
+          "S3"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Grounded generation is evaluated by checking whether each claim in an answer is supported by the retrieved evidence. [S4]",
+        "ids": [
+          "S4"
+        ],
+        "status": "ok",
+        "support": 1.0
+      },
+      {
+        "text": "Faithfulness metrics compare answer sentences with source passages, while retrieval metrics such as recall at k measure whether the right passage was found. [S4]",
+        "ids": [
+          "S4"
+        ],
+        "status": "ok",
+        "support": 1.0
+      }
+    ],
+    "counts": {
+      "ok": 9,
+      "uncited": 0,
+      "unknown_id": 0,
+      "unsupported": 0
+    }
+  },
+  "budget": {
+    "total_tokens": 120000,
+    "used": 11268,
+    "remaining": 108732,
+    "calls": 15,
+    "max_calls": 60,
+    "per_role": {
+      "planner": 9600,
+      "researcher": 78000,
+      "writer": 32400
+    },
+    "by_role": {
+      "planner": 274,
+      "researcher": 7793,
+      "writer": 3201
+    },
+    "by_agent": {
+      "planner": 274,
+      "researcher:T1": 1799,
+      "researcher:T3": 1862,
+      "researcher:T2": 1915,
+      "researcher:T4": 2217,
+      "writer": 3201
+    }
+  },
+  "tool_stats": {
+    "calls": 8,
+    "cache_hits": 1
+  },
+  "revisions": 1,
+  "trace": [
+    {
+      "t": 0.0,
+      "event": "start",
+      "question": "How does retrieval-augmented generation reduce hallucinations, and where does it still fail?"
+    },
+    {
+      "t": 0.0,
+      "event": "plan",
+      "attempt": 1,
+      "tasks": [
+        "What is retrieval-augmented generation and how does it work?",
+        "How does retrieval reduce hallucinations in language models?",
+        "Where does retrieval-augmented generation still fail?",
+        "How are grounded answers evaluated and how does retrieval design affect quality?"
+      ]
+    },
+    {
+      "t": 0.0,
+      "event": "task_start",
+      "task_id": "T1",
+      "question": "What is retrieval-augmented generation and how does it work?"
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T1",
+      "tool": "web_search",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T1",
+      "tool": "fetch_page",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "task_done",
+      "task_id": "T1",
+      "status": "done",
+      "attempts": 1,
+      "notes": 2,
+      "error": null
+    },
+    {
+      "t": 0.0,
+      "event": "task_start",
+      "task_id": "T3",
+      "question": "Where does retrieval-augmented generation still fail?"
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T3",
+      "tool": "web_search",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T3",
+      "tool": "fetch_page",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "task_done",
+      "task_id": "T3",
+      "status": "done",
+      "attempts": 1,
+      "notes": 2,
+      "error": null
+    },
+    {
+      "t": 0.0,
+      "event": "task_start",
+      "task_id": "T2",
+      "question": "How does retrieval reduce hallucinations in language models?"
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T2",
+      "tool": "web_search",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T2",
+      "tool": "fetch_page",
+      "ok": true,
+      "cached": true
+    },
+    {
+      "t": 0.0,
+      "event": "task_done",
+      "task_id": "T2",
+      "status": "done",
+      "attempts": 1,
+      "notes": 1,
+      "error": null
+    },
+    {
+      "t": 0.0,
+      "event": "task_start",
+      "task_id": "T4",
+      "question": "How are grounded answers evaluated and how does retrieval design affect quality?"
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T4",
+      "tool": "web_search",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T4",
+      "tool": "fetch_page",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "tool",
+      "agent": "researcher:T4",
+      "tool": "fetch_page",
+      "ok": true,
+      "cached": false
+    },
+    {
+      "t": 0.0,
+      "event": "task_done",
+      "task_id": "T4",
+      "status": "done",
+      "attempts": 1,
+      "notes": 4,
+      "error": null
+    },
+    {
+      "t": 0.0,
+      "event": "verify",
+      "round": 0,
+      "counts": {
+        "ok": 9,
+        "uncited": 1,
+        "unknown_id": 0,
+        "unsupported": 1
+      }
+    },
+    {
+      "t": 0.0,
+      "event": "verify",
+      "round": 1,
+      "counts": {
+        "ok": 9,
+        "uncited": 0,
+        "unknown_id": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "t": 0.0,
+      "event": "finished",
+      "status": "complete"
+    }
+  ]
+}
